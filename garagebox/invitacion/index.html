@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Invitación de GarageBox">
+  <meta property="og:description" content="Abre GarageBox para consultar tu invitación.">
+  <title>Invitación de GarageBox</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 2rem 1.25rem; }
+    main { max-width: 32rem; margin: 7vh auto; }
+    a { color: #1677c7; }
+    @media (prefers-color-scheme: dark) { a { color: #72baff; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Invitación de GarageBox</h1>
+    <p id="instructions">Abre GarageBox y escribe el PIN que te ha dado la persona que te invitó.</p>
+    <p><a id="open" hidden rel="noreferrer">Abrir en GarageBox</a></p>
+    <p>Si aún no la tienes, <a href="https://apps.apple.com/es/app/garagebox/id6797462933">descarga GarageBox para iPhone</a> y vuelve a abrir esta invitación.</p>
+    <script>
+      const token = window.location.hash.slice(1);
+      const link = document.getElementById("open");
+      if (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(token)) {
+        link.href = "garagebox://vehiculo/" + token;
+        link.hidden = false;
+      } else {
+        document.getElementById("instructions").textContent = "Este enlace de invitación está incompleto.";
+      }
+    </script>
+  </main>
+</body>
+</html>
